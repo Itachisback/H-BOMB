@@ -6,6 +6,7 @@ export function registerGuildMemberHandlers(client: Client) {
     await processLoggingOnMember(member, 'join');
   });
   client.on('guildMemberRemove', async (member) => {
+    if (member.partial) return;
     await processLoggingOnMember(member, 'leave');
   });
 }

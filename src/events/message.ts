@@ -14,7 +14,7 @@ export function registerMessageHandlers(client: Client) {
     await processLoggingOnMessageUpdate(oldMsg, newMsg);
   });
 
-  client.on('messageDelete', async (message: Message) => {
+  client.on('messageDelete', async (message) => {
     await processLoggingOnMessageDelete(message);
   });
 }
